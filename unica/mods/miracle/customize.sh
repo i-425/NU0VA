@@ -2,7 +2,7 @@ if [ ! "$(GET_PROP "system" "ro.unica.codename")" ]; then
     LOG "- Patching /system/system/etc/selinux/plat_property_contexts"
     EVAL "echo \"ro.unica.codename u:object_r:build_prop:s0 exact string\" >> \"$WORK_DIR/system/system/etc/selinux/plat_property_contexts\""
     # Match latest Samsung's flagship device codename
-    ROM_CODENAME="$(basename "$MODPATH")"
+    ROM_CODENAME="Genesis"
     SET_PROP "system" "ro.unica.codename" "${ROM_CODENAME^}"
     unset ROM_CODENAME
 fi
