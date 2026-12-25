@@ -1,21 +1,3 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: i-425 <i-425@users.noreply.github.com>
-Date: Sun, 20 Dec 2026 11:15:00 +0530
-Subject: [PATCH] Fix Android 17 KeyMint 5.0 and ECDSA-only keybox attestation
-
-- Map DEVICE_INITIAL_SDK_INT >= 37 to KeyMint 5.0 (500) in getAttestationVersion()
-  and getKeymasterVersion() so Android 17 PIF does not downgrade attestation to
-  Keymaster 4.0 (3/4) or omit moduleHash (tag 724).
-- Reject all-zero ro.boot.vbmeta.* digests and fall back to deterministic SHA-256.
-- Add per-algorithm availability (hasEcKeybox / hasRsaKeybox) while preserving
-  Secure Wi-Fi bypass, and pass unsupported algorithms / missing attestKey through
-  to hardware Keystore.
-- Align DefaultKeyboxProvider XML parsing with SecSettings (algorithm="ec",
-  optional format="pem", BOM strip, first </Keybox>, numeric CERT_1..N order).
-- Fix KeyboxChainGenerator parent chain lookup to match signing algorithm, guard
-  KeyboxUtils against empty chains/null keys, and restore KeyboxChainGenerator$1.
----
-
 diff --git a/smali_classes7/io/mesalabs/unica/IKeyboxProvider.smali b/smali_classes7/io/mesalabs/unica/IKeyboxProvider.smali
 index 7f25d37..9633d08 100644
 --- a/smali_classes7/io/mesalabs/unica/IKeyboxProvider.smali
@@ -745,7 +727,7 @@ index ff443c9..4a6e60c 100644
  
      const/4 v3, 0x7
 diff --git a/smali_classes7/io/mesalabs/unica/KeyboxUtils.smali b/smali_classes7/io/mesalabs/unica/KeyboxUtils.smali
-index b0c81ea..6684786 100644
+index b0c81ea..e1c10df 100644
 --- a/smali_classes7/io/mesalabs/unica/KeyboxUtils.smali
 +++ b/smali_classes7/io/mesalabs/unica/KeyboxUtils.smali
 @@ -178,8 +178,6 @@
@@ -813,7 +795,7 @@ index b0c81ea..6684786 100644
  .end method
  
  .method static blacklist generateKeyPair(Lio/mesalabs/unica/KeyboxChainGenerator$KeyGenParameters;)Ljava/security/KeyPair;
-@@ -1048,10 +1072,20 @@
+@@ -1048,13 +1072,23 @@
  .end method
  
  .method static blacklist getAttestationVersion()I
@@ -834,8 +816,12 @@ index b0c81ea..6684786 100644
 +
      packed-switch v0, :pswitch_data_0
  
-     const/4 v0, 0x3
-@@ -1370,10 +1404,20 @@
+-    const/4 v0, 0x3
++    const/16 v0, 0x12c
+ 
+     return v0
+ 
+@@ -1370,13 +1404,23 @@
  .end method
  
  .method static blacklist getKeymasterVersion()I
@@ -856,7 +842,11 @@ index b0c81ea..6684786 100644
 +
      packed-switch v0, :pswitch_data_0
  
-     const/4 v0, 0x4
+-    const/4 v0, 0x4
++    const/16 v0, 0x12c
+ 
+     return v0
+ 
 @@ -1688,6 +1732,14 @@
  
      if-ne v2, v3, :cond_0
