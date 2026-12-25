@@ -12,6 +12,49 @@ LOG "- Patching /system/system/etc/security/otacerts.zip"
 EVAL "rm \"$WORK_DIR/system/system/etc/security/otacerts.zip\""
 EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zip\" \"./security/unica_ota.x509.pem\""
 
+DECODE_APK "system" "system/priv-app/ChoiDujour/ChoiDujour.apk"
+
+LOG "- Patching ChoiDujour URLs and NU0VA branding"
+python3 - "$APKTOOL_DIR/system/priv-app/ChoiDujour/ChoiDujour.apk" <<'PYEOF' || ABORT "Failed to patch ChoiDujour.apk"
+import glob, os, re, sys
+
+apk_dir = sys.argv[1]
+MANIFEST_URL = "https://raw.githubusercontent.com/i-425/NU0VA/refs/heads/seventeen-a72q/ota/manifest.json"
+CHANGELOG_BASE = "https://raw.githubusercontent.com/i-425/NU0VA/refs/heads/seventeen-a72q/ota/changelogs/"
+
+PATCHES = [
+    ("smali/t81.smali", "0x5c18d66cd5d38297L", MANIFEST_URL),
+    ("smali/org/lineageos/updater/UpdatesCheckReceiver.smali", "0x5c18d66cd5d38297L", MANIFEST_URL),
+    ("smali/io/mesalabs/choidujour/activity/WhatsNewActivity.smali", "0x5c18db24d5d38297L", CHANGELOG_BASE),
+]
+
+for rel, hex_id, new_url in PATCHES:
+    path = os.path.join(apk_dir, rel)
+    txt = open(path, encoding="utf-8").read()
+    pat = re.compile(
+        r'([ \t]*)const-wide(?:/\w+)?\s+([vp]\d+),\s+' + re.escape(hex_id) + r'[^\n]*\n'
+        r'((?:[ \t]*(?:\.line[^\n]*|:try_start_\d+)?\n)*)'
+        r'[ \t]*invoke-static\s+\{\2,\s*[vp]\d+\},\s*Lpj;->p\(J\)Ljava/lang/String;\n'
+        r'(?:[ \t]*(?:\.line[^\n]*)?\n)*'
+        r'[ \t]*move-result-object\s+([vp]\d+)'
+    )
+    new_txt, count = pat.subn(lambda m: f'{m.group(3)}{m.group(1)}const-string {m.group(4)}, "{new_url}"', txt)
+    if count != 1:
+        raise RuntimeError(f"Expected 1 match for {hex_id} in {rel}, got {count}")
+    open(path, "w", encoding="utf-8", newline="\n").write(new_txt)
+
+for path in glob.glob(os.path.join(apk_dir, "res", "values*", "strings.xml")):
+    txt = open(path, encoding="utf-8").read()
+    new_txt = re.sub(
+        r'(<string\b[^>]*>)(.*?)(</string>)',
+        lambda m: m.group(1) + m.group(2).replace("UN1CA", "NU0VA") + m.group(3),
+        txt,
+        flags=re.S,
+    )
+    if new_txt != txt:
+        open(path, "w", encoding="utf-8", newline="\n").write(new_txt)
+PYEOF
+
 DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
 
 APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \

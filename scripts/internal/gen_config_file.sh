@@ -24,8 +24,8 @@ GET_BUILD_VAR()
 
 IS_UNICA_CERT_AVAILABLE()
 {
-    local PLATFORM_KEY_SHA1="5b0eb951718acc596370dabab83f546e779b21dc"
-    local OTA_KEY_SHA1="681aa9d28fe5fc60be8c25dc5f26a73ec3d6fb46"
+    local PLATFORM_KEY_SHA1="67cb7bcad6a42d852eea219ad6f81197e21f8dcf"
+    local OTA_KEY_SHA1="6c458a2c8866d5195356e371a91697f078d3e94d"
 
     local USES_UNICA_CERT="false"
     if [[ "$(sha1sum "$SRC_DIR/security/unica_platform.pk8" 2> /dev/null | cut -d " " -f 1)" == "$PLATFORM_KEY_SHA1" ]] && \
