@@ -14,7 +14,7 @@ EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zi
 
 DECODE_APK "system" "system/priv-app/ChoiDujour/ChoiDujour.apk"
 
-LOG "- Patching ChoiDujour URLs and NU0VA branding"
+LOG "- Patching ChoiDujour URLs, unofficial dialog guard, and NU0VA branding"
 python3 - "$APKTOOL_DIR/system/priv-app/ChoiDujour/ChoiDujour.apk" <<'PYEOF' || ABORT "Failed to patch ChoiDujour.apk"
 import glob, os, re, sys
 
@@ -42,6 +42,21 @@ for rel, hex_id, new_url in PATCHES:
     if count != 1:
         raise RuntimeError(f"Expected 1 match for {hex_id} in {rel}, got {count}")
     open(path, "w", encoding="utf-8", newline="\n").write(new_txt)
+
+# Prevent false "unofficial build" dialog in HomeActivity.H when o81.e() is empty
+home_path = os.path.join(apk_dir, "smali/io/mesalabs/choidujour/activity/HomeActivity.smali")
+home_txt = open(home_path, encoding="utf-8").read()
+home_pat = re.compile(
+    r'(invoke-static\s+\{p1\},\s*Landroid/text/TextUtils;->isEmpty\(Ljava/lang/CharSequence;\)Z\n'
+    r'(?:[ \t]*(?:\.line[^\n]*)?\n)*'
+    r'[ \t]*move-result\s+p2\n'
+    r'(?:[ \t]*(?:\.line[^\n]*)?\n)*)'
+    r'([ \t]*)if-eqz\s+p2,\s+(:cond_\d+)'
+)
+home_new, home_count = home_pat.subn(r'\1\2goto \3', home_txt)
+if home_count != 1:
+    raise RuntimeError(f"Expected 1 unofficial-dialog branch in HomeActivity.smali, got {home_count}")
+open(home_path, "w", encoding="utf-8", newline="\n").write(home_new)
 
 for path in glob.glob(os.path.join(apk_dir, "res", "values*", "strings.xml")):
     txt = open(path, encoding="utf-8").read()
