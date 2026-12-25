@@ -3,7 +3,7 @@ body:
     attributes:
       value: |
         Thank you for helping improve **NU0VA (v1.0 Genesis)**. Please fill in the details below so issues can be reproduced and fixed cleanly.
-        Before posting, check existing reports in [Issues](https://github.com/i-425/UN1CA_i425/issues) or [Discussions](https://github.com/i-425/UN1CA_i425/discussions).
+        Before posting, check existing reports in [Issues](https://github.com/i-425/NU0VA/issues) or [Discussions](https://github.com/i-425/NU0VA/discussions).
   - type: input
     attributes:
       label: "NU0VA version:"

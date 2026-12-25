@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/i-425/UN1CA_i425/releases">Downloads &amp; Releases</a> •
-  <a href="https://github.com/i-425/UN1CA_i425/issues">Bug Reports</a>
+  <a href="https://github.com/i-425/NU0VA/releases">Downloads &amp; Releases</a> •
+  <a href="https://github.com/i-425/NU0VA/issues">Bug Reports</a>
 </p>
 
 ---
@@ -65,7 +65,7 @@
 ## Flashing Instructions
 
 1. Ensure your Galaxy A72 (`a72q`) has an unlocked bootloader running Android 14 stock firmware or newer with TWRP / OrangeFox recovery installed.
-2. Download the latest signed ROM ZIP from [Releases](https://github.com/i-425/UN1CA_i425/releases) and verify its **SHA-256** checksum.
+2. Download the latest signed ROM ZIP from [Releases](https://github.com/i-425/NU0VA/releases) and verify its **SHA-256** checksum.
 3. **Clean install (first time / switching ROMs):** Flash the full `NU0VA_*.zip` in recovery, **Format Data**, and reboot.
 4. **Updating from a previous NU0VA build:** Flash the matching incremental update ZIP (or full ZIP) **without** wiping Data, then reboot.
 
@@ -76,7 +76,7 @@
 NU0VA inherits the upstream build system. On Ubuntu / Linux Mint with required build dependencies installed:
 
 ~~~bash
-git clone --single-branch -b seventeen-a72q --recursive https://github.com/i-425/UN1CA_i425.git NU0VA
+git clone --single-branch -b seventeen-a72q --recursive https://github.com/i-425/NU0VA.git NU0VA
 cd NU0VA
 source ./buildenv.sh a72q
 ./scripts/download_fw.sh
