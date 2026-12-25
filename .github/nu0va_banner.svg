@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#111C33"/>
+      <stop offset="100%" stop-color="#1B2A4A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="8" y="8" width="1264" height="384" rx="28" fill="url(#bg)" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="8" y="8" width="1264" height="384" rx="28" fill="url(#glow)"/>
+
+  <circle cx="1140" cy="86" r="110" fill="none" stroke="#60A5FA" stroke-opacity="0.08" stroke-width="2"/>
+  <circle cx="140" cy="316" r="95" fill="none" stroke="#60A5FA" stroke-opacity="0.08" stroke-width="2"/>
+
+  <g transform="translate(152, 12) scale(0.68)" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 284,300 L 284,140 L 414,300 L 414,140"/>
+    <path d="M 469,140 L 469,240 A 65,60 0 0 0 599,240 L 599,140"/>
+    <rect x="654" y="140" width="130" height="160" rx="65" ry="65"/>
+    <path d="M 839,140 L 904,300 L 969,140"/>
+    <path d="M 1024,300 L 1089,140 L 1154,300"/>
+    <path d="M 1052,248 L 1126,248"/>
+  </g>
+  <g transform="translate(152, 12) scale(0.68)">
+    <path d="M 686,258 L 752,182" fill="none" stroke="#60A5FA" stroke-width="14" stroke-linecap="round"/>
+  </g>
+
+  <rect x="390" y="252" width="500" height="2.5" rx="1.25" fill="url(#accent)"/>
+
+  <text x="640" y="302" text-anchor="middle" fill="#F8FAFC"
+        font-family="DejaVu Sans, Ubuntu, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="8">v1.0 GENESIS  •  ONE UI 9.0</text>
+  <text x="640" y="340" text-anchor="middle" fill="#94A3B8"
+        font-family="DejaVu Sans, Ubuntu, system-ui, sans-serif" font-size="16" font-weight="500" letter-spacing="2">Galaxy A72 (a72q)  |  Android 17  |  Maintained by i425</text>
+</svg>

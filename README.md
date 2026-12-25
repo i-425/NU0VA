@@ -1,108 +1,113 @@
-<h1 align="center">
-  <img loading="lazy" src="readme-res/banner.png"/>
-</h1>
 <p align="center">
-  <a href="https://github.com/salvogiangri/UN1CA/blob/sixteen/LICENSE"><img loading="lazy" src="https://img.shields.io/github/license/salvogiangri/UN1CA?style=for-the-badge&logo=github"/></a>
-  <a href="https://github.com/salvogiangri/UN1CA/commits/sixteen"><img loading="lazy" src="https://img.shields.io/github/last-commit/salvogiangri/UN1CA/sixteen?style=for-the-badge"/></a>
-  <a href="https://github.com/salvogiangri/UN1CA/stargazers"><img loading="lazy" src="https://img.shields.io/github/stars/salvogiangri/UN1CA?style=for-the-badge"/></a>
-  <a href="https://github.com/salvogiangri/UN1CA/actions/workflows/ci.yml"><img loading="lazy" src="https://img.shields.io/github/actions/workflow/status/salvogiangri/UN1CA/ci.yml?style=for-the-badge"/></a>
-  <a href="https://crowdin.com/project/UN1CA"><img loading="lazy" src="https://img.shields.io/badge/Crowdin-263238?style=for-the-badge&logo=crowdin"/></a>
-</p>
-<p align="center">UN1CA <i>(/ˈu.ni.ka/)</i> is a work-in-progress custom firmware for Samsung Galaxy devices.</p>
-
-<p align="center">
-  <a href="https://github.com/salvogiangri/UN1CA/discussions">🚀 Discussions</a>
-  •
-  <a href="https://t.me/unicarom">💬 Telegram</a>
+  <img src=".github/nu0va_banner.svg" alt="NU0VA 1.0 Genesis Banner" width="100%" />
 </p>
 
-# What is UN1CA?
-UN1CA is a work-in-progress custom firmware for Samsung Galaxy devices, designed to provide a refined, optimized and more rich One UI experience.
-It is based on the latest and greatest iteration of Samsung's UX and it integrates numerous improvements, optimizations and exclusive features.
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-v1.0%20Genesis-2563EB?style=for-the-badge" alt="Version v1.0 Genesis" />
+  <img src="https://img.shields.io/badge/Android-17%20%2F%20One%20UI%209.0-0F172A?style=for-the-badge" alt="Android 17 / One UI 9.0" />
+  <img src="https://img.shields.io/badge/Device-Galaxy%20A72%20(a72q)-1E40AF?style=for-the-badge" alt="Galaxy A72 a72q" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-EA580C?style=for-the-badge" alt="GPL-3.0 License" /></a>
+</p>
 
-The UN1CA build system automatically builds the required tools, downloads and extracts firmware components, applies the required patches and generates a flashable zip for the target device.
+<p align="center">
+  <strong>NU0VA</strong> (<em>v1.0 Genesis</em>) is an independent, community-driven custom One UI 9.0 (Android 17) firmware for the Samsung Galaxy A72 (<code>a72q</code>), maintained by <strong>i425</strong>.
+</p>
 
-The goal is to deliver a fast, smooth and modern UX while offering additional tools, modifications and system‑level enhancements tailored for power users.
+<p align="center">
+  <a href="https://github.com/i-425/UN1CA_i425/releases">Downloads &amp; Releases</a> •
+  <a href="https://github.com/i-425/UN1CA_i425/issues">Bug Reports</a>
+</p>
 
-Any form of contribution, suggestions, bug report or feature request for the project will be welcome.
+---
 
-# Features
-### Core features:
-- Based on the latest stable Galaxy S22 firmware
-- EROFS powered
-- Galaxy S25 wallpapers/sounds included
-- Galaxy AI support
-  - Audio eraser
-  - Browsing assist
-  - Call assist
-  - Drawing assist
-  - Interpreter
-  - Note assist
-  - Now brief
-  - Photo assist
-  - Semantic search
-  - Transcript assist
-  - Writing assist
-- High end animations
-- Native/live blur support
-- AOD clock transition support
-- Adaptive color tone support
-- Adaptive refresh rate support
-- Extra brightness support
-- Picture remaster support
-- Object, shadow and reflection eraser support
-- Image clipper support
-- Multi user support
-- Samsung DeX support*
-- Camera privacy toggle support
-- Debloated from useless system services/additional apps
-- Dual Messenger available for all apps
-- Custom FlipFont fonts support
-- Outdoor mode support
-- Auto PIN confirm with 4 digits
-- [BluetoothLibraryPatcher](https://github.com/3arthur6/BluetoothLibraryPatcher) integrated
-- [KnoxPatch](https://github.com/salvogiangri/KnoxPatch) integrated
-- Extra CSC features enabled (Call recording, Hiya, Network speed in status bar, AltZLife)
+## About NU0VA
 
-\* DeX via HDMI not available for devices without USB-C DP support
+**NU0VA** is an unofficial, independent fork carrying forward the open-source legacy of **UN1CA** and **UN1CA_SM7125** on Android 17 / One UI 9.0 for the Qualcomm SM7125 platform — currently focused on the **Samsung Galaxy A72 (`SM-A725F` / `SM-A725M`, `a72q`)**.
 
-### UN1CA-exclusive features:
-- Integrated OTA updates app
-- Native/live blur toggle
-- One UI Home animations option
-- Vulkan renderer toggle
-- Key attestation spoof ([TrickyStore](https://github.com/5ec1cff/TrickyStore)) options*
-- Play Integrity Fix integrated
-- Ability to hide installed apps ([Hide My Applist](https://github.com/Dr-TSNG/Hide-My-Applist))
-- Ability to hide developer options
-- Allow app downgrade toggle
-- Allow installing apps with old targetSdk toggle
-- Allow secure screenshot toggle
-- Screenshot/screen recording detection toggle
-- Unlimited backup storage on Google Photos
-- Games FPS unlock toggle
+* **Independent branding:** NU0VA is **not** affiliated with, endorsed by, or maintained by the original UN1CA team.
+* **Transparency:** NU0VA is an early-stage (`v1.0 Genesis`) community project developed with AI-assisted debugging and patch analysis, verified on real Galaxy A72 hardware before release. All upstream Git history, commit authorship, and GPL-3.0 licensing are preserved intact.
+* **Free & Open Source:** NU0VA is and will always remain completely free.
 
-\* Requires a valid keybox
+---
 
-# Licensing
-This project is licensed under the terms of the [GNU General Public License v3.0](LICENSE). External dependencies might be distributed under a different license, such as:
-- [android-tools](https://github.com/nmeum/android-tools), licensed under the [Apache License 2.0](https://github.com/nmeum/android-tools/blob/master/LICENSE)
-- [apktool](https://github.com/iBotPeaches/Apktool), licensed under the [Apache License 2.0](https://github.com/iBotPeaches/Apktool/blob/master/LICENSE.md)
-- [erofs-utils](https://github.com/sekaiacg/erofs-utils/), dual license ([GPL-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/GPL-2.0), [Apache-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/Apache-2.0))
-- [img2sdat](https://github.com/xpirt/img2sdat), licensed under the [MIT License](https://github.com/xpirt/img2sdat/blob/master/LICENSE)
-- [platform_build](https://android.googlesource.com/platform/build/) (ext4_utils, f2fs_utils, signapk), licensed under the [Apache License 2.0](https://source.android.com/docs/setup/about/licenses)
+## Base & Device Support
 
-# Contributors
-<a href="https://github.com/salvogiangri/UN1CA/graphs/contributors"><img loading="lazy" src="https://contrib.rocks/image?repo=salvogiangri/UN1CA"/></a>
+| Field | Value |
+| :--- | :--- |
+| **ROM Name** | NU0VA `v1.0 Genesis` (`1.0.0-i425`) |
+| **Active Branch** | `seventeen-a72q` |
+| **Android / One UI** | Android 17 / One UI 9.0 |
+| **Source Firmware** | Samsung Galaxy S23 (`SM-S911B`) |
+| **Supported Device** | Samsung Galaxy A72 (`a72q` — `SM-A725F` / `SM-A725M`) |
+| **Maintainer** | `i425` |
 
-# Credits
-A special thanks goes to the following for their invaluable contributions in no particular order:
-- **[ShaDisNX255](https://github.com/ShaDisNX255)** for his help, time and for his [NcX ROM](https://github.com/ShaDisNX255/NcX_Stock) which inspired this project
-- **[DavidArsene](https://github.com/DavidArsene)** for his help and time
-- **[paulowesll](https://github.com/paulowesll)** for his help and support
-- **[Simon1511](https://github.com/Simon1511)** for his support and some of the device-specific patches
-- **[ananjaser1211](https://github.com/ananjaser1211)** for troubleshooting and his time
-- **[Fede2782](https://github.com/Fede2782)** for his contributions and help with Exynos/MTK support
-- **[iDrinkCoffee](https://github.com/iDrinkCoffee-TG)** and **[RisenID](https://github.com/RisenID)** for their support
-- **[LineageOS Team](https://www.lineageos.org/)** for their original [OTA updater implementation](https://github.com/LineageOS/android_packages_apps_Updater)
-- *All the UN1CA project forks, contributors, testers and users ❤️*
+---
+
+## Key Features & `a72q` Fixes
+
+### Core One UI 9.0 Features
+* Based on Galaxy S23 One UI 9.0 (Android 17) firmware adapted for SM7125
+* EROFS-powered system partitions
+* Galaxy AI features (Audio Eraser, Now Brief, Photo Assist, Object/Shadow/Reflection Eraser, Image Clipper, Media Context Analyzer, SketchBook)
+* Native live blur, high-end animations, AOD clock transitions, and adaptive refresh rate support
+* Debloated system services with Dual Messenger for all apps, custom FlipFont support, Outdoor mode, and auto PIN confirm
+* Integrated **KnoxPatch** and **BluetoothLibraryPatcher**
+* Extra CSC features enabled (Call recording, Hiya, network speed in status bar)
+
+### NU0VA Settings & `a72q` Additions
+* **Android 17 KeyMint 5.0 & ECDSA-only Keybox support** (`KeyboxImitationHooks` + `SecSettings` validation)
+* **Play Integrity Fix (PIF)** with `FIRST_API_LEVEL` fallback for JSON and `.prop` custom imports
+* **SM7125 Audio / SoundTrigger fix:** `FakeSoundTriggerHal` enabled on `a72q` to prevent `audioserver` deadlocks, mic dropouts, and system lag
+* **NU0VA Settings** (`Spoof`, `UI`, and `Extra` menus): live blur toggle, launcher animation type, Vulkan renderer toggle, Hide My Applist, hide developer status, allow app downgrade, disable low target SDK block, secure screenshots, and unlimited Google Photos backup toggle
+
+---
+
+## Flashing Instructions
+
+1. Ensure your Galaxy A72 (`a72q`) has an unlocked bootloader running Android 14 stock firmware or newer with TWRP / OrangeFox recovery installed.
+2. Download the latest signed ROM ZIP from [Releases](https://github.com/i-425/UN1CA_i425/releases) and verify its **SHA-256** checksum.
+3. **Clean install (first time / switching ROMs):** Flash the full `NU0VA_*.zip` in recovery, **Format Data**, and reboot.
+4. **Updating from a previous NU0VA build:** Flash the matching incremental update ZIP (or full ZIP) **without** wiping Data, then reboot.
+
+---
+
+## Building From Source
+
+NU0VA inherits the upstream build system. On Ubuntu / Linux Mint with required build dependencies installed:
+
+~~~bash
+git clone --single-branch -b seventeen-a72q --recursive https://github.com/i-425/UN1CA_i425.git NU0VA
+cd NU0VA
+source ./buildenv.sh a72q
+./scripts/download_fw.sh
+./scripts/extract_fw.sh
+./scripts/make_rom.sh
+./scripts/build_flashable_zip.sh out/a72q_*-target_files.zip
+~~~
+
+---
+
+## Licensing
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0-or-later)** — see [LICENSE](LICENSE).
+
+External dependencies included in the build toolchain carry their own respective licenses:
+* [`android-tools`](https://github.com/nmeum/android-tools) — Apache License 2.0
+* [`apktool`](https://github.com/iBotPeaches/Apktool) — Apache License 2.0
+* [`erofs-utils`](https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git) — dual-licensed (GPL-2.0, Apache-2.0)
+* [`img2sdat`](https://github.com/xpirt/img2sdat) — MIT License
+* [`platform_build`](https://android.googlesource.com/platform/build) (`ext4_utils`, `f2fs_utils`, `signapk`) — Apache License 2.0
+
+---
+
+## Credits & Attribution
+
+Full credit for the build framework, SM7125 bringup, and Android 17 / One UI 9.0 foundation belongs to the original authors:
+
+* **[@salvogiangri](https://github.com/salvogiangri)** — Creator of the original [UN1CA](https://github.com/salvogiangri/UN1CA) project and build system
+* **[@matei9](https://github.com/matei9) (`TestaMic`)** — [`UN1CA_SM7125`](https://github.com/matei9/UN1CA_SM7125) `seventeen` base, SM7125 device bringup, single-algorithm keybox support, and `SecSettings` ECDSA keybox validation
+* **[@pascua28](https://github.com/pascua28)** — One UI 9 / Android 17 patches, ValerynKernel, legacy codecs, and SELinux support
+* **[@kusti420](https://github.com/kusti420)** — Android 17 Play Integrity Fix updates, Secure Wi-Fi keystore preservation, and SM7125 optical FOD patches
+* **[@Ats0c_](https://github.com/Ats0c_)** — `KeyboxImitationHooks` base and BoringSSL self-test handling
+* **@frostg012**, **@ata-kaner**, **@Tava_Mon97** — SM7125 kernel, DVFS, and 32-bit WFD Smart View patches
+* **Original UN1CA Contributors & Inspiration:** `ShaDisNX255`, `DavidArsene`, `paulowesll`, `Simon1511`, `ananjaser1211`, `Fede2782`, `iDrinkCoffee`, `RisenID`, the **LineageOS Team** (OTA updater base), and all upstream UN1CA contributors and testers
