@@ -3,19 +3,19 @@ LOG_STEP_IN "- Integrating Nu0va Attestation Engine"
 DECODE_APK "system" "system/framework/framework.jar"
 DECODE_APK "system" "system/framework/services.jar"
 
-FW_DIR="$APKTOOL_DIR/system/framework/framework.jar"
-SV_DIR="$APKTOOL_DIR/system/framework/services.jar"
+NU0VA_FW_DIR="$APKTOOL_DIR/system/framework/framework.jar"
+NU0VA_SV_DIR="$APKTOOL_DIR/system/framework/services.jar"
 
-mkdir -p "$FW_DIR/smali_classes7" "$SV_DIR/smali_classes2"
-cp -r "$MODPATH/nu0va_smali/framework/io" "$FW_DIR/smali_classes7/"
-cp -r "$MODPATH/nu0va_smali/services/io" "$SV_DIR/smali_classes2/"
+mkdir -p "$NU0VA_FW_DIR/smali_classes7" "$NU0VA_SV_DIR/smali_classes2"
+cp -r "$MODPATH/nu0va_smali/framework/io" "$NU0VA_FW_DIR/smali_classes7/"
+cp -r "$MODPATH/nu0va_smali/services/io" "$NU0VA_SV_DIR/smali_classes2/"
 
-SVC_CTX="$WORK_DIR/system/system/etc/selinux/plat_service_contexts"
-if ! grep -q "^nu0va_spoof[[:space:]]" "$SVC_CTX"; then
-    printf 'nu0va_spoof                               u:object_r:sec_key_att_app_id_provider_service:s0\n' >> "$SVC_CTX"
+NU0VA_SVC_CTX="$WORK_DIR/system/system/etc/selinux/plat_service_contexts"
+if ! grep -q "^nu0va_spoof[[:space:]]" "$NU0VA_SVC_CTX"; then
+    printf 'nu0va_spoof                               u:object_r:sec_key_att_app_id_provider_service:s0\n' >> "$NU0VA_SVC_CTX"
 fi
 
-python3 - "$FW_DIR" "$SV_DIR" <<'PY'
+python3 - "$NU0VA_FW_DIR" "$NU0VA_SV_DIR" <<'PY'
 import glob, sys
 fw, sv = sys.argv[1], sys.argv[2]
 
@@ -37,3 +37,4 @@ if "Nu0vaSpoofManagerService" not in t:
 PY
 
 LOG_STEP_OUT
+unset NU0VA_FW_DIR NU0VA_SV_DIR NU0VA_SVC_CTX
