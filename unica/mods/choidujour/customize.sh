@@ -75,10 +75,13 @@ DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
 APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
     "$MODPATH/suggestions/SecSettings.apk/0001-Launch-UN1CA-Updates-from-suggestions.patch"
 
-# Disable stock OTA references
-SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-    "smali_classes3/com/samsung/android/settings/softwareupdate/SoftwareUpdateUtils.smali" "return" \
-    "isOTAUpgradeAllowed(Landroid/content/Context;)Z" "false"
+# Disable stock OTA references (removed in One UI 9)
+if grep -q "isOTAUpgradeAllowed(Landroid/content/Context;)Z" \
+        "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/smali_classes3/com/samsung/android/settings/softwareupdate/SoftwareUpdateUtils.smali"; then
+    SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "smali_classes3/com/samsung/android/settings/softwareupdate/SoftwareUpdateUtils.smali" "return" \
+        "isOTAUpgradeAllowed(Landroid/content/Context;)Z" "false"
+fi
 
 # Dynamically patch SecSettings
 # - Add missing/non-xml files in place
