@@ -58,6 +58,38 @@ if home_count != 1:
     raise RuntimeError(f"Expected 1 unofficial-dialog branch in HomeActivity.smali, got {home_count}")
 open(home_path, "w", encoding="utf-8", newline="\n").write(home_new)
 
+# Force Accept-Encoding: identity on HEAD probes in qz.smali so tiny JSON/txt files never fail gzip size checks
+qz_path = os.path.join(apk_dir, "smali/qz.smali")
+qz_txt = open(qz_path, encoding="utf-8").read()
+qz_pat = re.compile(
+    r'([ \t]*)invoke-virtual\s+\{(v\d+),\s*v\d+\},\s*Ljava/net/HttpURLConnection;->setRequestMethod\(Ljava/lang/String;\)V\n'
+    r'((?:[ \t]*(?:\.line[^\n]*)?\n)*'
+    r'[ \t]*invoke-virtual\s+\{\2,\s*v\d+\},\s*Ljava/net/HttpURLConnection;->setInstanceFollowRedirects\(Z\)V\n)'
+)
+qz_new, qz_count = qz_pat.subn(
+    lambda m: f'{m.group(0)}\n{m.group(1)}invoke-static {{{m.group(2)}}}, Lqz;->b(Ljava/net/HttpURLConnection;)V\n',
+    qz_txt,
+)
+if qz_count != 1:
+    raise RuntimeError(f"Expected 1 HEAD probe in qz.smali, got {qz_count}")
+helper = """
+.method private static b(Ljava/net/HttpURLConnection;)V
+    .locals 2
+
+    const-string v0, "Accept-Encoding"
+
+    const-string v1, "identity"
+
+    invoke-virtual {p0, v0, v1}, Ljava/net/URLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+"""
+if "# virtual methods" not in qz_new:
+    raise RuntimeError("Missing # virtual methods marker in qz.smali")
+qz_new = qz_new.replace("# virtual methods", helper + "\n# virtual methods", 1)
+open(qz_path, "w", encoding="utf-8", newline="\n").write(qz_new)
+
 for path in glob.glob(os.path.join(apk_dir, "res", "values*", "strings.xml")):
     txt = open(path, encoding="utf-8").read()
     new_txt = re.sub(
