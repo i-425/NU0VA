@@ -1,3 +1,8 @@
 {
+  "project": "NU0VA",
+  "codename": "Genesis",
+  "device": "a72q",
+  "maintainer": "i425",
+  "note": "Official NU0VA OTA manifest for Samsung Galaxy A72 (SM-A725F / SM-A725M). Updates are delivered via NU0VA Updates.",
   "response": []
 }
