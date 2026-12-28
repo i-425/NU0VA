@@ -71,7 +71,7 @@
     .locals 1
 
     :try_start_0
-    const-string v0, "io.mesalabs.unica.KeyboxImitationHooks"
+    const-string v0, "io.mesalabs.unica.nu0va.Nu0vaAttestationClient"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
     :try_end_0
