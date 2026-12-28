@@ -1,0 +1,5 @@
+NU0VA 1.0.0 Genesis — Update (41c2a92b)
+
+What's new in this update:
+- One-Tap Debug Log Exporter: Added a new "Export NU0VA debug log" option inside Settings > NU0VA Settings > Extra settings. With a single tap, it collects helpful system logs, automatically hides private security or keybox data, saves a copy to your Downloads folder, and opens the Share menu so you can easily send logs for troubleshooting.
+- More Reliable Software Updates: Fixed an issue where checking for updates or loading update details could fail on some connections.

@@ -5,6 +5,19 @@
   "maintainer": "i425",
   "response": [
     {
+      "datetime": 1798474192,
+      "device": "a72q",
+      "filename": "NU0VA_1.0.0-i425-41c2a92b_20261228_a72q-INCREMENTAL_1798445590-sign.zip",
+      "id": "64e44658d163a83ac25f6c4d9619f98dee7ab0cde37fa2f8142602e9ab9f1f2c",
+      "patch": "2026-11-05",
+      "size": 148429455,
+      "urls": [
+        "https://downloads.sourceforge.net/project/nu0va/v1.0/incremental/NU0VA_1.0.0-i425-41c2a92b_20261228_a72q-INCREMENTAL_1798445590-sign.zip"
+      ],
+      "version": "1.0.0-i425-41c2a92b",
+      "incremental": 1798445590
+    },
+    {
       "datetime": 1798445590,
       "device": "a72q",
       "filename": "NU0VA_1.0.0-i425-29d99d6b_20261228_a72q-sign.zip",
