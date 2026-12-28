@@ -9,7 +9,9 @@ import com.android.internal.org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import com.android.internal.org.bouncycastle.asn1.pkcs.RSAPrivateKey;
 import com.android.internal.org.bouncycastle.asn1.sec.ECPrivateKey;
 import com.android.internal.org.bouncycastle.asn1.x9.ECNamedCurveTable;
+import com.android.internal.org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import com.android.internal.org.bouncycastle.asn1.x9.X9ECParameters;
+import com.android.internal.org.bouncycastle.asn1.x9.X9ObjectIdentifiers;
 import com.android.internal.org.bouncycastle.asn1.x500.X500Name;
 import com.android.internal.org.bouncycastle.cert.X509CertificateHolder;
 import com.android.internal.org.bouncycastle.crypto.params.ECDomainParameters;
@@ -377,10 +379,10 @@ public class KeyBoxManager {
         byte[] challenge = new byte[32];
         new SecureRandom().nextBytes(challenge);
         PrivateKey jcaKey = privateKey;
-        try {
+        if (privateKey.getClass().getName().contains("bouncycastle")) {
             jcaKey = KeyFactory.getInstance(algorithm)
                     .generatePrivate(new PKCS8EncodedKeySpec(privateKey.getEncoded()));
-        } catch (Exception ignored) {}
+        }
         Signature signer = Signature.getInstance(sigAlgorithm);
         signer.initSign(jcaKey);
         signer.update(challenge);
@@ -419,7 +421,12 @@ public class KeyBoxManager {
             if (!algorithm.equalsIgnoreCase(candidate.getPublicKey().getAlgorithm())) continue;
             try {
                 verifyPrivateKey(privateKey, candidate.getPublicKey(), algorithm);
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                String msg = e.getMessage();
+                if (msg == null || !msg.contains("does not correspond")) {
+                    Log.w(TAG, "verifyPrivateKey error for cert "
+                            + candidate.getSubjectX500Principal() + ": " + e);
+                }
                 continue;
             }
             if (leaf != null) {
@@ -507,19 +514,52 @@ public class KeyBoxManager {
         }
 
         if ("PRIVATE KEY".equals(pemType) || "ENCRYPTED PRIVATE KEY".equals(pemType)) {
-            PrivateKeyInfo pkInfo = PrivateKeyInfo.getInstance(keyBytes);
-            if ("RSA".equals(algorithm)) {
-                return new KeyFactorySpi().generatePrivate(pkInfo);
+            try {
+                return KeyFactory.getInstance(algorithm)
+                        .generatePrivate(new PKCS8EncodedKeySpec(keyBytes));
+            } catch (Exception jcaErr) {
+                PrivateKeyInfo pkInfo = PrivateKeyInfo.getInstance(keyBytes);
+                if ("RSA".equals(algorithm)) {
+                    return new KeyFactorySpi().generatePrivate(pkInfo);
+                }
+                if ("EC".equals(algorithm)) {
+                    try {
+                        ASN1Primitive algParams = pkInfo.getPrivateKeyAlgorithm()
+                                .getParameters().toASN1Primitive();
+                        ECPrivateKey inner = ECPrivateKey.getInstance(pkInfo.parsePrivateKey());
+                        if (algParams instanceof ASN1ObjectIdentifier) {
+                            return ecFromNamedOid(inner, (ASN1ObjectIdentifier) algParams);
+                        }
+                    } catch (Exception ignored) {}
+                    return new EC().generatePrivate(pkInfo);
+                }
+                throw jcaErr;
             }
-            if ("EC".equals(algorithm)) {
-                return new EC().generatePrivate(pkInfo);
-            }
-            PKCS8EncodedKeySpec spec = new PKCS8EncodedKeySpec(keyBytes);
-            return KeyFactory.getInstance(algorithm).generatePrivate(spec);
         }
 
         PKCS8EncodedKeySpec spec = new PKCS8EncodedKeySpec(keyBytes);
         return KeyFactory.getInstance(algorithm).generatePrivate(spec);
+    }
+
+    private static PrivateKey ecFromNamedOid(ECPrivateKey ecPrivateKey,
+            ASN1ObjectIdentifier curveOid) throws Exception {
+        X9ECParameters ecParams = ECNamedCurveTable.getByOID(curveOid);
+        int orderBits = ecParams != null
+                ? ecParams.getN().bitLength() : ecPrivateKey.getKey().bitLength();
+        AlgorithmIdentifier algId = new AlgorithmIdentifier(
+                X9ObjectIdentifiers.id_ecPublicKey, curveOid);
+        if (ecPrivateKey.getPublicKey() != null) {
+            try {
+                ECPrivateKey withPub = new ECPrivateKey(
+                        orderBits, ecPrivateKey.getKey(), ecPrivateKey.getPublicKey(), null);
+                byte[] pkcs8 = new PrivateKeyInfo(algId, withPub).getEncoded();
+                return KeyFactory.getInstance("EC")
+                        .generatePrivate(new PKCS8EncodedKeySpec(pkcs8));
+            } catch (Exception ignored) {}
+        }
+        ECPrivateKey minimal = new ECPrivateKey(orderBits, ecPrivateKey.getKey());
+        byte[] pkcs8 = new PrivateKeyInfo(algId, minimal).getEncoded();
+        return KeyFactory.getInstance("EC").generatePrivate(new PKCS8EncodedKeySpec(pkcs8));
     }
 
     private PrivateKey parseEcPrivateKey(byte[] keyBytes, String algorithm) throws Exception {
@@ -527,16 +567,25 @@ public class KeyBoxManager {
             ASN1Primitive asn1 = asn1In.readObject();
             try {
                 ECPrivateKey ecPrivateKey = ECPrivateKey.getInstance(asn1);
-                X9ECParameters ecParams = ECNamedCurveTable.getByOID(
-                        (ASN1ObjectIdentifier) ecPrivateKey.getParameters());
-                ECDomainParameters domainParams = new ECDomainParameters(
-                        ecParams.getCurve(), ecParams.getG(), ecParams.getN(), ecParams.getH());
-                ECPrivateKeyParameters privParams = new ECPrivateKeyParameters(
-                        ecPrivateKey.getKey(), domainParams);
-                return new BCECPrivateKey(algorithm, privParams, null);
-            } catch (Exception e) {
-                PrivateKeyInfo pkInfo = PrivateKeyInfo.getInstance(asn1);
-                return new EC().generatePrivate(pkInfo);
+                ASN1Primitive params = ecPrivateKey.getParameters();
+                ASN1ObjectIdentifier curveOid;
+                if (params instanceof ASN1ObjectIdentifier) {
+                    curveOid = (ASN1ObjectIdentifier) params;
+                } else if (params == null) {
+                    Log.w(TAG, "SEC1 EC key missing curve OID; trying prime256v1");
+                    curveOid = X9ObjectIdentifiers.prime256v1;
+                } else {
+                    throw new IllegalArgumentException("Unsupported EC parameters: " + params);
+                }
+                return ecFromNamedOid(ecPrivateKey, curveOid);
+            } catch (Exception sec1Err) {
+                try {
+                    return KeyFactory.getInstance(algorithm)
+                            .generatePrivate(new PKCS8EncodedKeySpec(keyBytes));
+                } catch (Exception ignored) {
+                    PrivateKeyInfo pkInfo = PrivateKeyInfo.getInstance(asn1);
+                    return new EC().generatePrivate(pkInfo);
+                }
             }
         }
     }

@@ -43,13 +43,13 @@
         }
     .end annotation
 
-    .line 67
+    .line 69
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 68
+    .line 70
     iput-object p1, p0, Lio/mesalabs/unica/nu0va/KeyBoxManager$KeyBox;->keyPair:Ljava/security/KeyPair;
 
-    .line 69
+    .line 71
     new-instance p1, Ljava/util/ArrayList;
 
     invoke-direct {p1, p2}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
@@ -74,21 +74,21 @@
         }
     .end annotation
 
-    .line 74
+    .line 76
     iget-object v0, p0, Lio/mesalabs/unica/nu0va/KeyBoxManager$KeyBox;->mIssuerSubject:Lcom/android/internal/org/bouncycastle/asn1/x500/X500Name;
 
     if-nez v0, :cond_22
 
-    .line 76
+    .line 78
     monitor-enter p0
 
-    .line 77
+    .line 79
     :try_start_5
     iget-object v0, p0, Lio/mesalabs/unica/nu0va/KeyBoxManager$KeyBox;->mIssuerSubject:Lcom/android/internal/org/bouncycastle/asn1/x500/X500Name;
 
     if-nez v0, :cond_21
 
-    .line 79
+    .line 81
     new-instance v0, Lcom/android/internal/org/bouncycastle/cert/X509CertificateHolder;
 
     iget-object v1, p0, Lio/mesalabs/unica/nu0va/KeyBoxManager$KeyBox;->certificates:Ljava/util/List;
@@ -107,15 +107,15 @@
 
     invoke-direct {v0, v1}, Lcom/android/internal/org/bouncycastle/cert/X509CertificateHolder;-><init>([B)V
 
-    .line 80
+    .line 82
     invoke-virtual {v0}, Lcom/android/internal/org/bouncycastle/cert/X509CertificateHolder;->getSubject()Lcom/android/internal/org/bouncycastle/asn1/x500/X500Name;
 
     move-result-object v0
 
-    .line 81
+    .line 83
     iput-object v0, p0, Lio/mesalabs/unica/nu0va/KeyBoxManager$KeyBox;->mIssuerSubject:Lcom/android/internal/org/bouncycastle/asn1/x500/X500Name;
 
-    .line 83
+    .line 85
     :cond_21
     monitor-exit p0
 
