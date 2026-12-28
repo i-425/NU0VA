@@ -58,4 +58,10 @@
     <string name="unica_updates_title">NU0VA Updates</string>
     <string name="unica_vulkan_summary">This is unstable and might cause issues!</string>
     <string name="unica_vulkan_title">Enable Vulkan renderer</string>
+    <string name="unica_debug_log_share_title">Share NU0VA debug log</string>
+    <string name="unica_debug_log_summary">Save and share system logs for troubleshooting</string>
+    <string name="unica_debug_log_title">Export NU0VA debug log</string>
+    <string name="unica_debug_log_toast_collecting">Collecting NU0VA debug log…</string>
+    <string name="unica_debug_log_toast_failed">Failed to export debug log.</string>
+    <string name="unica_debug_log_toast_saved">Saved to Downloads (%s)</string>
 </resources>

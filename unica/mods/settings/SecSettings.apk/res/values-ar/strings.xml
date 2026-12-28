@@ -56,4 +56,10 @@
     <string name="unica_updates_title">تحديثات NU0VA</string>
     <string name="unica_vulkan_summary">هذا غير مستقر وقد يسبب مشاكل!</string>
     <string name="unica_vulkan_title">تمكين مُصيِّر Vulkan</string>
+    <string name="unica_debug_log_share_title">مشاركة سجل تصحيح NU0VA</string>
+    <string name="unica_debug_log_summary">حفظ ومشاركة سجلات النظام لحل المشكلات</string>
+    <string name="unica_debug_log_title">تصدير سجل تصحيح NU0VA</string>
+    <string name="unica_debug_log_toast_collecting">جارٍ جمع سجل تصحيح NU0VA…</string>
+    <string name="unica_debug_log_toast_failed">فشل تصدير سجل التصحيح.</string>
+    <string name="unica_debug_log_toast_saved">تم الحفظ في التنزيلات (%s)</string>
 </resources>
