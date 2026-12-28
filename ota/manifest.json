@@ -3,6 +3,19 @@
   "codename": "Genesis",
   "device": "a72q",
   "maintainer": "i425",
-  "note": "Official NU0VA OTA manifest for Samsung Galaxy A72 (SM-A725F / SM-A725M). Updates are delivered via NU0VA Updates.",
-  "response": []
+  "response": [
+    {
+      "datetime": 1798445590,
+      "device": "a72q",
+      "filename": "NU0VA_1.0.0-i425-29d99d6b_20261228_a72q-sign.zip",
+      "id": "51f6fd3bbbdd9b76b89668dfd27b63598aceb2bb0b11c8814c68aaa276bc4ee2",
+      "patch": "2026-11-05",
+      "size": 6191393711,
+      "urls": [
+        "https://downloads.sourceforge.net/project/nu0va/v1.0/full/NU0VA_1.0.0-i425-29d99d6b_20261228_a72q-sign.zip"
+      ],
+      "version": "1.0.0-i425-29d99d6b",
+      "incremental": 0
+    }
+  ]
 }
