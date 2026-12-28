@@ -1,0 +1,7 @@
+NU0VA 1.0.0 Genesis (1.0.0-i425-29d99d6b)
+
+- Enabled NU0VA Updates (ChoiDujour) with private NU0VA platform and OTA signing keys
+- Restored Software update entry in Settings and allowlisted ChoiDujour preload on One UI 9
+- Integrated Nu0va hardware attestation engine with SEC1 ECDSA keybox support
+- Updated Play Integrity Fix defaults and live NU0VA pif.json endpoint
+- Enabled FakeSoundTriggerHal for Galaxy A72 (a72q)
