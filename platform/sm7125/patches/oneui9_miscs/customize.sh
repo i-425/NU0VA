@@ -17,3 +17,11 @@ if [ "${TARGET_COMMON_SUPPORT_EMBEDDED_SIM:-false}" = "false" ]; then
     [ -d "$WORK_DIR/system/system/priv-app/EuiccGoogle" ] && DELETE_FROM_WORK_DIR "system" "system/priv-app/EuiccGoogle"
     [ -d "$WORK_DIR/product/app/GoogleLpaOverlay" ] && DELETE_FROM_WORK_DIR "product" "app/GoogleLpaOverlay"
 fi
+
+# Ensure userdata is formattable on clean flash so init avoids fs_mgr_mount_all:M02R
+FSTAB_DEF="$WORK_DIR/vendor/etc/fstab.default"
+if [ -f "$FSTAB_DEF" ] && grep -q "check,,fileencryption=" "$FSTAB_DEF"; then
+    LOG "- Restoring formattable flag on userdata in vendor/etc/fstab.default"
+    sed -i "s|check,,fileencryption=|check,formattable,fileencryption=|" "$FSTAB_DEF"
+fi
+unset FSTAB_DEF
