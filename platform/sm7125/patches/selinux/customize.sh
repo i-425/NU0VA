@@ -37,4 +37,13 @@ if grep -q '^(type ion_device)' "$PLAT_SE/plat_sepolicy.cil"; then
 else
     LOGW "ion_device is not declared in plat_sepolicy.cil; skipping ION rules"
 fi
+if grep -q '^(allow uncrypt block_device ' "$PLAT_SE/plat_sepolicy.cil" && \
+        ! grep -q '^(allow uncrypt block_device (lnk_file ' "$PLAT_SE/plat_sepolicy.cil"; then
+    LOG "- Allowing uncrypt to resolve userdata block symlinks for 1-tap OTA"
+    printf '%s\n' \
+        '(allow uncrypt block_device (lnk_file (ioctl read getattr lock map open watch watch_reads)))' \
+        '(allow uncrypt userdata_block_device (lnk_file (ioctl read getattr lock map open watch watch_reads)))' \
+        '(allow uncrypt userdata_block_device (blk_file (ioctl read getattr)))' \
+        >> "$PLAT_SE/plat_sepolicy.cil"
+fi
 unset PLAT_SE

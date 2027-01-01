@@ -1,2 +1,8 @@
 # Disable native blur by default
 persist.sys.unica.nativeblur=false
+
+# SM7125 UI smoothness & frame-pacing tweaks
+debug.sf.latch_unsignaled=1
+debug.sf.enable_gl_backpressure=1
+ro.surface_flinger.has_HDR_display=false
+dalvik.vm.dex2oat-threads=6
