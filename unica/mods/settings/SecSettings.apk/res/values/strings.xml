@@ -64,4 +64,15 @@
     <string name="unica_debug_log_toast_collecting">Collecting NU0VA debug log…</string>
     <string name="unica_debug_log_toast_failed">Failed to export debug log.</string>
     <string name="unica_debug_log_toast_saved">Saved to Downloads (%s)</string>
+    <string name="unica_maintainer_title">Maintainer</string>
+    <string name="unica_animation_scale_title">Animation scale</string>
+    <string name="unica_spoof_cat_pif">Play Integrity Fix</string>
+    <string name="unica_spoof_cat_keybox">Keybox &amp; TrickyStore</string>
+    <string name="unica_spoof_cat_privacy">Privacy &amp; Tools</string>
+    <string name="unica_pif_details_title">PIF profile details</string>
+    <string name="unica_keybox_details_title">Keybox details</string>
+    <string name="unica_trickystore_patch_title">Security patch date</string>
+    <string name="unica_trickystore_targets_title">Target apps</string>
+    <string name="unica_restart_gms_title">Restart Play Services &amp; Play Store</string>
+    <string name="unica_restart_gms_summary">Apply spoofing changes without rebooting</string>
 </resources>
