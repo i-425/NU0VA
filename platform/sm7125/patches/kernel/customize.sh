@@ -1,4 +1,4 @@
-KERNEL_REPO="https://github.com/matei9/valeryn_samsung_sm7125/releases/latest/download"
+KERNEL_REPO="https://github.com/i-425/NU0VA/releases/download/kernel-4.14.357-v2"
 
 LOG "- Downloading Valeryn kernel"
 if [ -f "$WORK_DIR/kernel/boot.img" ]; then
