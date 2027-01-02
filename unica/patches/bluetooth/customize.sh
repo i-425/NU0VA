@@ -245,9 +245,9 @@ fi
 # Disable VaultKeeper support
 # Before: [tbnz w8, #0, #0xXXXXXX]
 # After: [b #0xXXXXXX]
-LOG "- Patching \"8856523948050037\" to \"885652392a000014\" in apex_payload/lib64/libbluetooth_jni.so"
+LOG "- Patching \"88d6523948050037\" to \"88d652392a000014\" in apex_payload/lib64/libbluetooth_jni.so"
 HEX_PATCH "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" \
-    "8856523948050037" "885652392a000014" > /dev/null
+    "88d6523948050037" "88d652392a000014" > /dev/null
 
 BUILD_APK_IN_APEX "$TMP_DIR/unknown/apex_payload/app/Bluetooth@CP2A.260605.016/Bluetooth.apk"
 BUILD_APK_IN_APEX "$TMP_DIR/unknown/apex_payload/javalib/framework-bluetooth.jar"
